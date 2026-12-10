@@ -633,7 +633,7 @@
       'UID:hochzeit-leonie-marc-20270814@marcgoldmanns.github.io',
       'DTSTAMP:' + stamp,
       'DTSTART:20270814T120000Z',   /* 14:00 Uhr MESZ */
-      'DTEND:20270814T220000Z',     /* 00:00 Uhr MESZ */
+      'DTEND:20270815T010000Z',     /* 03:00 Uhr MESZ am Folgetag */
       'SUMMARY:' + icsEscape('Hochzeit von Leonie & Marc'),
       'LOCATION:' + icsEscape('Rittergut Orr, 50259 Pulheim'),
       'DESCRIPTION:' + icsEscape(desc),
@@ -649,20 +649,6 @@
     ];
     return lines.map(icsFold).join('\r\n') + '\r\n';
   }
-  function googleCalUrl(){
-    var details = ['Wir feiern unsere Hochzeit!', '',
-      '14:00 Uhr – Einfinden am Rittergut Orr',
-      '14:30 Uhr – Beginn der Trauung',
-      'ab 15:30 Uhr – Sektempfang & Hochzeitstorte',
-      'ab 18:00 Uhr – Abendessen und gemeinsame Party', '',
-      'Alle Infos: https://marcgoldmanns.github.io/Hochzeit-Marc-Leonie/'].join('\n');
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-      '&text=' + encodeURIComponent('Hochzeit von Leonie & Marc') +
-      '&dates=' + encodeURIComponent('20270814T120000Z/20270814T220000Z') +
-      '&location=' + encodeURIComponent('Rittergut Orr, 50259 Pulheim') +
-      '&details=' + encodeURIComponent(details);
-  }
-
   function saveIcsFile(statusEl){
     var text = buildIcs();
     var a = document.createElement('a');
@@ -691,8 +677,7 @@
           '<button type="button" class="cal-x" aria-label="Schließen">&times;</button>' +
           '<h3>Termin speichern</h3>' +
           '<p class="cal-sub">14. August 2027 · Rittergut Orr</p>' +
-          '<button type="button" class="cal-opt" data-act="ics">Kalenderdatei laden<small>Apple Kalender, Outlook, Samsung u. a. (.ics)</small></button>' +
-          '<a class="cal-opt" data-act="google" target="_blank" rel="noopener">Google Kalender<small>öffnet sich in einem neuen Tab</small></a>' +
+          '<button type="button" class="cal-opt" data-act="ics">Kalenderdatei laden<small>14.08.2027, 14:00 – 03:00 Uhr · Apple, Outlook, Samsung u. a. (.ics)</small></button>' +
           '<p class="cal-status" role="status"></p>' +
         '</div>';
       document.body.appendChild(calOverlay);
@@ -706,7 +691,6 @@
         if(e.key === 'Escape'){ calOverlay.classList.remove('open'); }
       });
     }
-    calOverlay.querySelector('[data-act="google"]').href = googleCalUrl();
     calOverlay.querySelector('.cal-status').textContent = '';
     calOverlay.classList.add('open');
   }
